@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shahriar's Medical Academy Mock Exam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0d47a1;
+            --secondary-blue: #1565c0;
+            --light-blue: #e3f2fd;
+            --accent-blue: #2196f3;
+            --white: #ffffff;
+            --gray: #616161;
+            --light-gray: #f5f5f5;
+            --border-gray: #e0e0e0;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ff9800;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #fafafa;
+            min-height: 100vh;
+            padding: 20px;
+            color: #212121;
+        }
+
+        body.has-sticky-timer {
+            padding-top: 60px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+            color: white;
+            padding: 35px 40px;
+            border-bottom: 4px solid var(--accent-blue);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .medical-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .header-text h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 3px;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+
+        .header-text .subtitle {
+            font-size: 13px;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .timer-section {
+            background: rgba(255,255,255,0.15);
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .timer-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .timer {
+            font-size: 32px;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+
+        .timer.warning {
+            animation: pulse 1s infinite;
+            color: #ffcdd2;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .exam-content {
+            padding: 40px;
+        }
+
+        .sticky-timer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+            color: white;
+            padding: 12px 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: none;
+        }
+
+        .sticky-timer.active {
+            display: block;
+        }
+
+        .sticky-timer-content {
+            max-width: 950px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .sticky-timer-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .sticky-timer-value {
+            font-size: 24px;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+
+        .sticky-timer.warning .sticky-timer-value {
+            animation: pulse 1s infinite;
+            color: #ffcdd2;
+        }
+
+        .progress-section {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 35px;
+            border: 1px solid var(--border-gray);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-header span {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        .progress-bar-wrapper {
+            background: white;
+            height: 14px;
+            border-radius: 7px;
+            overflow: hidden;
+            border: 1px solid var(--border-gray);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #0d47a1 0%, #2196f3 100%);
+            transition: width 0.3s ease;
+        }
+
+        .question-card {
+            background: var(--white);
+            border: 2px solid var(--border-gray);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.2s ease;
+        }
+
+        .question-card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.1);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .question-number {
+            background: var(--primary-blue);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .question-count {
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .question-text {
+            font-size: 17px;
+            font-weight: 500;
+            color: #212121;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .options {
+            list-style: none;
+        }
+
+        .option {
+            margin-bottom: 12px;
+        }
+
+        .option input[type="radio"] {
+            display: none;
+        }
+
+        .option label {
+            display: flex;
+            align-items: center;
+            padding: 16px 18px;
+            background: var(--light-gray);
+            border: 2px solid var(--border-gray);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 15px;
+            font-weight: 400;
+            color: #212121;
+        }
+
+        .option-letter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: white;
+            border: 2px solid var(--gray);
+            border-radius: 6px;
+            margin-right: 15px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--gray);
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .option label:hover {
+            background: var(--light-blue);
+            border-color: var(--accent-blue);
+        }
+
+        .option label:hover .option-letter {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        .option input[type="radio"]:checked + label {
+            background: var(--light-blue);
+            border-color: var(--accent-blue);
+            border-width: 2px;
+        }
+
+        .option input[type="radio"]:checked + label .option-letter {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        .btn {
+            padding: 14px 40px;
+            font-size: 15px;
+            font-weight: 500;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Roboto', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+            box-shadow: 0 2px 4px rgba(13, 71, 161, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-blue);
+            box-shadow: 0 4px 8px rgba(13, 71, 161, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px);
+        }
+
+        .actions {
+            text-align: center;
+            padding: 30px;
+            background: var(--light-gray);
+            border-top: 1px solid var(--border-gray);
+        }
+
+        .results {
+            display: none;
+        }
+
+        .score-header {
+            background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .score-value {
+            font-size: 72px;
+            font-weight: 700;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .score-value.pass {
+            color: #a5d6a7;
+        }
+
+        .score-value.fail {
+            color: #ffcdd2;
+        }
+
+        .status {
+            font-size: 20px;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .explanations-section {
+            padding: 40px;
+            background: var(--light-gray);
+        }
+
+        .result-item {
+            background: white;
+            border: 2px solid var(--border-gray);
+            border-radius: 8px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .result-item.correct {
+            border-left: 4px solid var(--success);
+        }
+
+        .result-item.incorrect {
+            border-left: 4px solid var(--danger);
+        }
+
+        .result-item.unanswered {
+            border-left: 4px solid var(--warning);
+        }
+
+        .result-header {
+            padding: 20px 25px;
+            background: var(--light-gray);
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .result-question {
+            font-weight: 500;
+            color: #212121;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .result-body {
+            padding: 25px;
+        }
+
+        .answer-box {
+            margin-bottom: 18px;
+            padding: 16px;
+            border-radius: 6px;
+            font-size: 15px;
+            line-height: 1.6;
+            border-left: 3px solid;
+        }
+
+        .answer-box strong {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray);
+        }
+
+        .your-answer {
+            background: #fff3e0;
+            border-left-color: var(--warning);
+        }
+
+        .correct-answer {
+            background: #e8f5e9;
+            border-left-color: var(--success);
+            color: #1b5e20;
+        }
+
+        .explanation-text {
+            padding: 16px;
+            background: var(--light-gray);
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-blue);
+            color: #212121;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .explanation-text strong {
+            color: var(--primary-blue);
+            font-weight: 600;
+            display: inline;
+        }
+
+        .options-list {
+            padding: 16px;
+            background: var(--light-gray);
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-blue);
+            margin-top: 12px;
+        }
+
+        .options-list strong {
+            color: var(--primary-blue);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 12px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .option-item {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            border-left: 3px solid;
+            font-size: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .option-item.correct-option {
+            background: #e8f5e9;
+            border-left-color: var(--success);
+            color: #1b5e20;
+        }
+
+        .option-item.correct-option::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .option-item.incorrect-option {
+            background: #ffebee;
+            border-left-color: var(--danger);
+            color: #b71c1c;
+        }
+
+        .option-item.incorrect-option::before {
+            content: '✗';
+            color: var(--danger);
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .option-item.user-selected {
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .option-item.neutral-option {
+            background: white;
+            border-left-color: #bdbdbd;
+            color: #616161;
+        }
+
+        .option-item.neutral-option::before {
+            content: '○';
+            color: #bdbdbd;
+            font-weight: bold;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .option-label {
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-right: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-correct {
+            background: var(--success);
+            color: white;
+        }
+
+        .badge-incorrect {
+            background: var(--danger);
+            color: white;
+        }
+
+        .badge-unanswered {
+            background: var(--warning);
+            color: white;
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .start-screen h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #212121;
+            margin-bottom: 15px;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+
+        .countdown-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+        }
+
+        .countdown-screen.active {
+            display: flex;
+        }
+
+        .countdown-number {
+            font-size: 200px;
+            font-weight: 700;
+            font-family: 'Roboto Condensed', sans-serif;
+            animation: countdownPop 0.6s ease-out;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .countdown-text {
+            font-size: 48px;
+            font-weight: 600;
+            margin-top: 20px;
+            font-family: 'Roboto Condensed', sans-serif;
+            animation: countdownPop 0.6s ease-out;
+            animation-delay: 0.1s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes countdownPop {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+        }
+
+        .start-screen p {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 40px;
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .info-card {
+            background: var(--light-gray);
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px auto;
+            text-align: left;
+            max-width: 600px;
+            border: 2px solid var(--border-gray);
+        }
+
+        .info-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card h3::before {
+            content: '📋';
+            font-size: 24px;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-card li {
+            padding: 12px 0;
+            color: #212121;
+            font-size: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .info-card li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px auto;
+            max-width: 700px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid var(--border-gray);
+            transition: all 0.2s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.1);
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 0;
+            }
+            
+            .timer {
+                font-size: 24px;
+            }
+            
+            .sticky-timer-value {
+                font-size: 18px;
+            }
+
+            .sticky-timer-label {
+                font-size: 10px;
+            }
+
+            .countdown-number {
+                font-size: 120px;
+            }
+
+            .countdown-text {
+                font-size: 32px;
+            }
+            
+            .question-text {
+                font-size: 16px;
+            }
+            
+            .score-value {
+                font-size: 56px;
+            }
+
+            .exam-content {
+                padding: 25px;
+            }
+
+            .start-screen {
+                padding: 40px 25px;
+            }
+
+            .start-screen h2 {
+                font-size: 28px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-top {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="countdown-screen" id="countdownScreen">
+        <div class="countdown-number" id="countdownNumber">3</div>
+        <div class="countdown-text" id="countdownText">Get Ready!</div>
+    </div>
+
+    <div class="sticky-timer" id="stickyTimer">
+        <div class="sticky-timer-content">
+            <div class="sticky-timer-label">Time Remaining</div>
+            <div class="sticky-timer-value" id="stickyTimerValue">01:00:00</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="header-top">
+                <div class="logo-section">
+                    <div class="medical-icon">⚕</div>
+                    <div class="header-text">
+                        <h1>Shahriar's Medical Academy</h1>
+                        <div class="subtitle">Mock Examination Portal</div>
+                    </div>
+                </div>
+                <div class="timer-section">
+                    <div class="timer-label">Time Remaining</div>
+                    <div class="timer" id="timer">01:00:00</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="startScreen" class="exam-content">
+            <div class="start-screen">
+                <h2>Welcome to Medical Examination</h2>
+                <p>Test your medical knowledge with 50 comprehensive questions covering pharmacology, clinical management, and diagnostic criteria.</p>
+                
+                <div class="info-card">
+                    <h3>Examination Details</h3>
+                    <ul>
+                        <li>Total Questions: 50</li>
+                        <li>Time Limit: 60 minutes</li>
+                        <li>Passing Score: 30 correct answers (60%)</li>
+                        <li>You can review your answers before submission</li>
+                        <li>Detailed explanations provided after submission</li>
+                    </ul>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">50</div>
+                        <div class="stat-label">Questions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">60</div>
+                        <div class="stat-label">Minutes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">60%</div>
+                        <div class="stat-label">Pass Score</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="startExam()">Begin Examination</button>
+            </div>
+        </div>
+
+        <div id="examScreen" class="exam-content" style="display: none;">
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span>Progress</span>
+                    <span id="progressText">0/50</span>
+                </div>
+                <div class="progress-bar-wrapper">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+            
+            <form id="examForm">
+                <!-- Questions will be inserted here by JavaScript -->
+            </form>
+
+            <div class="actions">
+                <button class="btn btn-primary" onclick="submitExam()">Submit Examination</button>
+            </div>
+        </div>
+
+        <div id="resultsScreen" class="results">
+            <div class="score-header">
+                <div class="score-label">Your Score</div>
+                <div class="score-value" id="finalScore">0/50</div>
+                <div class="status" id="passFail"></div>
+            </div>
+
+            <div class="explanations-section" id="explanations">
+                <!-- Explanations will be inserted here by JavaScript -->
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" onclick="location.reload()">Retake Exam</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "An asymptomatic 24-year-old male tests positive for Chlamydia trachomatis via a nucleic acid amplification test (NAAT) on a first-catch urine sample. He has no known drug allergies. What is the most appropriate first-line treatment?",
+                options: ["Azithromycin 1g orally in a single dose", "Doxycycline 100mg orally twice daily for 7 days", "Ceftriaxone 500mg as a single intramuscular injection", "Levofloxacin 500mg orally once daily for 7 days", "Metronidazole 500mg orally twice daily for 7 days"],
+                correct: 1,
+                explanation: "Doxycycline = first-line for uncomplicated Chlamydia (especially rectal) → 7-day course. Azithromycin = alternative (single dose) but slightly less effective for rectal infection. Ceftriaxone = Gonorrhoea. Levofloxacin = second-line Chlamydia. Metronidazole = anaerobes/proto."
+            },
+            {
+                question: "A 58-year-old man presents with intermittent epigastric pain, worse at night, and relieved by food. He has been taking ibuprofen for chronic back pain. He denies weight loss or vomiting. On examination: mild epigastric tenderness, no guarding. Investigations: Hb: 115 g/L (slightly low), Urea: mildly raised, H. pylori urea breath test: positive. What is the most appropriate next step in management?",
+                options: ["Stop NSAIDs, start omeprazole only", "Start triple therapy: PPI + amoxicillin + clarithromycin for 7–14 days", "Start H2 blocker and review in 4 weeks", "Refer for urgent gastroscopy", "Start quadruple therapy including metronidazole and bismuth"],
+                correct: 1,
+                explanation: "The presentation is consistent with peptic ulcer disease due to H. pylori infection. Australian Therapeutic Guidelines recommend triple therapy (PPI + amoxicillin + clarithromycin) for 7–14 days as first-line eradication. NSAID use should also be discontinued to aid healing. Quadruple therapy is reserved for treatment failures."
+            },
+            {
+                question: "A 35-year-old woman presents to the Emergency Department with an acute severe asthma exacerbation. She is alert, speaking in short sentences, and has a respiratory rate of 30/min. Her oxygen saturation is 92% on air. Which is the most appropriate initial treatment in addition to high-flow oxygen?",
+                options: ["Nebulised Salbutamol 5mg only", "Intravenous Magnesium Sulphate", "Nebulised Ipratropium Bromide + Salbutamol, and Oral Prednisolone", "Intravenous Salbutamol infusion", "Endotracheal intubation and mechanical ventilation"],
+                correct: 2,
+                explanation: "For acute moderate/severe asthma, the initial standard treatment involves: High-flow Oxygen, Short-acting Beta Agonists (SABA), Ipratropium Bromide (SAMA), and Systemic Corticosteroids (e.g., oral prednisolone). IV Magnesium is reserved for life-threatening or refractory cases."
+            },
+            {
+                question: "A 30-year-old female presents with fatigue and pallor. Her blood tests show: Hb 85 g/L (low), MCV 72 fL (low), Ferritin 5 μg/L (low). She is vegetarian and reports heavy menstrual bleeding. What is the most appropriate initial management step?",
+                options: ["Transfusion of 2 units of packed red blood cells", "Oral Iron Sulphate 325 mg three times daily", "Intravenous Iron infusion", "Urgent endoscopy and colonoscopy", "Bone marrow biopsy"],
+                correct: 1,
+                explanation: "This is classic microcytic, hypochromic anaemia consistent with severe Iron Deficiency Anaemia (IDA). Oral iron supplementation is the first-line treatment for uncomplicated IDA. Intravenous iron is reserved for severe malabsorption, intolerance to oral iron, or documented non-compliance."
+            },
+            {
+                question: "A 45-year-old patient with Type 1 Diabetes Mellitus presents to the ED. Which combination of findings is essential to confirm the diagnosis of Diabetic Ketoacidosis (DKA)?",
+                options: ["Blood Glucose Level (BGL) >15 mmol/L and a serum HCO₃ (Bicarbonate) <18 mmol/L", "Ketonuria and pH <7.30", "BGL >11 mmol/L, Ketones (blood or urine), and pH <7.30 or HCO₃ <15 mmol/L", "Only a positive urine dipstick for ketones", "BGL >20 mmol/L and normal pH"],
+                correct: 2,
+                explanation: "The classical diagnostic triad for DKA is: Hyperglycaemia (BGL >11.0 mmol/L), Ketosis (Presence of ketones in blood or urine), and Acidosis (pH <7.30 or bicarbonate <15 mmol/L)."
+            },
+            {
+                question: "A 62-year-old male presents with 45 minutes of crushing central chest pain radiating to his left arm. ECG shows ST-segment elevation in leads V2-V5. He is haemodynamically stable. Which of the following is the most appropriate initial pharmacological treatment combination?",
+                options: ["Aspirin + Clopidogrel + Heparin", "Aspirin + Ticagrelor + Furosemide", "Sublingual Glyceryl Trinitrate (GTN) only", "Morphine + Oxygen only", "Tissue Plasminogen Activator (TPA) only"],
+                correct: 0,
+                explanation: "Initial management for STEMI involves: Dual Antiplatelet Therapy (DAPT): Aspirin + a P2Y₁₂ inhibitor (e.g., Clopidogrel, Ticagrelor), Anticoagulation (e.g., Heparin), and symptom relief: GTN and Morphine."
+            },
+            {
+                question: "A 70-year-old man with a history of hypertension presents with an acutely painful, hot, and swollen first metatarsophalangeal joint (podagra). He is currently on Warfarin for atrial fibrillation. What is the most appropriate first-line oral treatment for this acute gout flare?",
+                options: ["Allopurinol", "Colchicine", "High-dose Prednisolone", "Naproxen", "Probenecid"],
+                correct: 2,
+                explanation: "NSAIDs are contra-indicated in patients on Warfarin due to increased risk of GI bleeding. Colchicine has drug-drug interactions with Warfarin that increase bleeding risk. Corticosteroids (e.g., Oral Prednisolone) are the safest choice in patients on concurrent anticoagulation."
+            },
+            {
+                question: "A 30-year-old patient has routine blood tests for Hepatitis B. The results show: HBsAg negative, Anti-HBs positive, Anti-HBc negative. This serology profile indicates:",
+                options: ["Chronic Hepatitis B infection", "Acute Hepatitis B infection", "Immunity due to natural infection", "Immunity due to vaccination", "Susceptible to infection"],
+                correct: 3,
+                explanation: "HBsAg (Surface Antigen): Indicates current infection (Negative). Anti-HBs (Surface Antibody): Indicates immunity (Positive). Anti-HBc (Core Antibody): Indicates past or current natural infection (Negative). This combination confirms immunity acquired solely through vaccination."
+            },
+            {
+                question: "A 55-year-old asymptomatic woman has routine blood work showing a TSH of 7.2 mU/L (Reference range: 0.4–4.0 mU/L) and a free T4 of 15 pmol/L (Reference range: 10–20 pmol/L). What is the most appropriate management?",
+                options: ["Commence Levothyroxine immediately", "Recheck TSH in 6–12 months", "Refer for thyroid ultrasound", "Commence high-dose iodine supplementation", "Refer for urgent fine-needle aspiration (FNA)"],
+                correct: 1,
+                explanation: "This patient has subclinical hypothyroidism (TSH is high, but free T4 is normal). Treatment is generally recommended only if the TSH is persistently >10 mU/L or if TSH is between 4–10 mU/L and the patient is symptomatic, pregnant, or has clear cardiovascular risk factors."
+            },
+            {
+                question: "A 68-year-old patient is commenced on Perindopril (an ACE Inhibitor) for hypertension. Which of the following adverse effects is caused by the drug's effect on Bradykinin metabolism?",
+                options: ["Hyperkalemia", "Angioedema", "Gout", "Renal impairment", "Persistent dry cough"],
+                correct: 4,
+                explanation: "ACE Inhibitors prevent the breakdown of bradykinin. The accumulation of bradykinin and substance P in the respiratory tract is thought to be the cause of the most common adverse effect: the persistent, dry, irritative cough."
+            },
+            {
+                question: "Spironolactone is a diuretic commonly used in heart failure and resistant hypertension. What is its primary mechanism of action?",
+                options: ["Inhibition of the Na⁺/K⁺/2Cl⁻ transporter in the Loop of Henle", "Inhibition of the Na⁺/Cl⁻ transporter in the distal convoluted tubule", "Antagonism of the Aldosterone receptor in the collecting duct", "Inhibition of Carbonic Anhydrase in the proximal tubule", "Osmotic effect in the proximal tubule and Loop of Henle"],
+                correct: 2,
+                explanation: "Spironolactone is a potassium-sparing diuretic that acts as a competitive antagonist of the mineralocorticoid (Aldosterone) receptor in the principal cells of the collecting duct. This prevents Aldosterone from increasing Na⁺ reabsorption."
+            },
+            {
+                question: "A 28-year-old woman develops acute shortness of breath, urticaria, and hypotension (80/50 mmHg) minutes after receiving a penicillin injection. You suspect anaphylaxis. What is the most appropriate first-line drug and route of administration?",
+                options: ["Adrenaline (Epinephrine) 1:1000 0.5 mL intramuscularly", "Adrenaline (Epinephrine) 1:10000 5 mL intravenously", "Hydrocortisone 200 mg intravenously", "Chlorphenamine 10 mg intravenously", "Salbutamol nebulised"],
+                correct: 0,
+                explanation: "Intramuscular Adrenaline is the absolute first-line treatment for anaphylaxis. The dose is 0.5 mg for adults, which corresponds to 0.5 mL of the 1:1000 solution."
+            },
+            {
+                question: "A 50-year-old patient with new Type 2 Diabetes is considered for Metformin therapy. Which of the following conditions is an absolute contraindication to initiating Metformin?",
+                options: ["Age >65 years", "Concomitant treatment with ACE Inhibitors", "Estimated Glomerular Filtration Rate (eGFR) <30 mL/min/1.73 m²", "Mildly elevated Liver Function Tests (LFTs)", "History of Gout"],
+                correct: 2,
+                explanation: "Metformin is primarily excreted by the kidneys. Its accumulation increases the risk of lactic acidosis. Therefore, a significantly impaired eGFR <30 mL/min/1.73 m² is a major contraindication."
+            },
+            {
+                question: "Atorvastatin is prescribed to a patient for primary prevention of cardiovascular disease. What is the main mechanism by which Atorvastatin reduces Low-Density Lipoprotein (LDL) cholesterol?",
+                options: ["Increasing the activity of Lipoprotein Lipase", "Inhibiting the intestinal absorption of cholesterol", "Increasing the degradation of LDL receptors in the liver", "Inhibiting HMG-CoA Reductase", "Stimulating the secretion of HDL (High-Density Lipoprotein)"],
+                correct: 3,
+                explanation: "Statins (like Atorvastatin) are competitive inhibitors of HMG-CoA Reductase, the rate-limiting enzyme in hepatic cholesterol synthesis. By blocking this enzyme, the liver's intracellular cholesterol level falls, leading to an upregulation of LDL receptors."
+            },
+            {
+                question: "A 75-year-old patient develops severe, watery diarrhea and abdominal pain 5 days after completing a course of broad-spectrum antibiotics. Stool testing confirms a positive toxin assay for Clostridium difficile (CDI). What is the recommended first-line oral treatment for non-fulminant CDI?",
+                options: ["Oral Vancomycin", "Intravenous Metronidazole", "Oral Ciprofloxacin", "Oral Fidaxomicin", "Oral Metronidazole"],
+                correct: 4,
+                explanation: "For non-severe or initial episodes of CDI, Oral Metronidazole is often recommended as first-line due to its lower cost and efficacy. Oral Vancomycin or Fidaxomicin are preferred for severe CDI or recurrent infections."
+            },
+            {
+                question: "A patient initiated on Amlodipine (a Dihydropyridine Calcium Channel Blocker) for hypertension returns complaining of swollen ankles. What is the mechanism for this common side effect?",
+                options: ["Increased venous hydrostatic pressure", "Reduced cardiac output", "Arterial vasodilation causing pre-capillary sphincter relaxation", "Increased capillary permeability", "Inhibition of Aldosterone release"],
+                correct: 2,
+                explanation: "Dihydropyridine CCBs cause relaxation of the pre-capillary sphincters (arterioles) but have minimal effect on the post-capillary sphincters (venules). This differential vasodilation increases hydrostatic pressure in the capillaries, leading to fluid extravasation and pedal edema."
+            },
+            {
+                question: "A 40-year-old female presents with acute shortness of breath and pleuritic chest pain. CT pulmonary angiogram confirms a large Pulmonary Embolism (PE). She is haemodynamically stable (BP 120/80 mmHg, HR 90/min). What is the most appropriate initial management?",
+                options: ["Intravenous Fibrinolysis (e.g., TPA)", "Commencement of Warfarin only", "High-dose Unfractionated Heparin infusion", "Commencement of a Direct Oral Anticoagulant (DOAC), e.g., Apixaban", "Insertion of an Inferior Vena Cava (IVC) filter"],
+                correct: 3,
+                explanation: "For haemodynamically stable patients with confirmed PE, anticoagulation is the cornerstone of treatment. DOACs (e.g., Apixaban, Rivaroxaban) are now recommended as first-line due to their ease of use and predictable pharmacokinetics."
+            },
+            {
+                question: "A patient taking Simvastatin for hypercholesterolemia is advised by their doctor to avoid consuming grapefruit juice. This is because grapefruit juice:",
+                options: ["Induces CYP3A4 metabolism, reducing Simvastatin efficacy", "Inhibits CYP3A4 metabolism, increasing Simvastatin levels", "Inhibits P-glycoprotein efflux pumps, decreasing drug absorption", "Increases the renal clearance of the drug", "Reduces the hepatic extraction ratio of Simvastatin"],
+                correct: 1,
+                explanation: "Grapefruit juice contains furanocoumarins that are potent, irreversible inhibitors of the intestinal enzyme CYP3A4. Simvastatin is metabolized by this enzyme. Inhibition leads to significantly higher plasma concentrations of Simvastatin, increasing the risk of rhabdomyolysis."
+            },
+            {
+                question: "Which of the following commonly used antibiotics carries the highest risk of causing QT interval prolongation and should be used cautiously in patients with pre-existing cardiac rhythm disorders?",
+                options: ["Amoxicillin", "Cephalexin", "Azithromycin", "Trimethoprim/Sulfamethoxazole", "Doxycycline"],
+                correct: 2,
+                explanation: "Macrolide antibiotics, such as Azithromycin (and Erythromycin), block potassium channels in the cardiac membrane, which prolongs repolarization and the QT interval. This increases the risk of Torsades de Pointes."
+            },
+            {
+                question: "A patient on Warfarin therapy presents to the Emergency Department with an INR (International Normalized Ratio) of 8.5 and minor gum bleeding. What is the most appropriate initial treatment to reverse the anticoagulation?",
+                options: ["Protamine Sulphate", "Oral Vitamin K", "Idarucizumab", "Fresh Frozen Plasma (FFP)", "Tranexamic Acid"],
+                correct: 1,
+                explanation: "For asymptomatic or mildly bleeding patients with an excessively high INR, Oral Vitamin K is the preferred agent to slowly and safely reverse the effect of Warfarin (a Vitamin K antagonist). FFP is used for rapid reversal in major bleeding."
+            },
+            {
+                question: "Which of the following diuretics is primarily used to reduce increased intracranial pressure associated with cerebral edema rather than for volume management in heart failure?",
+                options: ["Furosemide", "Hydrochlorothiazide", "Spironolactone", "Mannitol", "Indapamide"],
+                correct: 3,
+                explanation: "Mannitol is an Osmotic Diuretic. It creates an osmotic gradient that draws water out of the extravascular spaces (like the brain parenchyma) into the blood vessels. This effect is used to treat cerebral edema and acute angle-closure glaucoma."
+            },
+            {
+                question: "A 7-year-old child is diagnosed with absence epilepsy, characterized by brief periods of staring and loss of consciousness without convulsions. Which antiepileptic drug is considered the first-line treatment for this specific seizure type?",
+                options: ["Carbamazepine", "Phenytoin", "Levetiracetam", "Ethosuximide", "Lamotrigine"],
+                correct: 3,
+                explanation: "Ethosuximide is the most effective and specific first-line treatment for absence seizures (petit mal). It works by blocking T-type calcium channels in the thalamic neurons, which are responsible for the 3 Hz spike-and-wave discharge seen in absence epilepsy."
+            },
+            {
+                question: "Dapagliflozin, an SGLT2 Inhibitor, is used in the management of Type 2 Diabetes and Heart Failure. What is the primary site of action of this drug?",
+                options: ["Pancreatic Beta cells", "Muscle and Adipose tissue", "Small intestine (Brush border)", "Renal Proximal Tubule", "Liver (Hepatocytes)"],
+                correct: 3,
+                explanation: "SGLT2 stands for Sodium-Glucose Co-Transporter 2. This transporter is responsible for the majority (about 90%) of glucose reabsorption from the renal filtrate in the Proximal Tubule. By inhibiting SGLT2, Dapagliflozin causes glycosuria."
+            },
+            {
+                question: "A 32-year-old patient initiated on Sertraline (an SSRI) for depression reports sexual dysfunction and insomnia. Which other side effect is most frequently reported with SSRI use, especially during the first few weeks of treatment?",
+                options: ["Weight gain", "Postural Hypotension", "Gastrointestinal upset (nausea/diarrhea)", "Dry mouth and constipation", "Tremor"],
+                correct: 2,
+                explanation: "SSRIs increase serotonin levels, and approximately 90% of the body's serotonin is found in the gut. The resultant excess serotonin activity in the gastrointestinal tract commonly causes GI side effects such as nausea, diarrhea, and dyspepsia."
+            },
+            {
+                question: "A 19-year-old female presents 8 hours after ingesting a large dose of Paracetamol. The patient is asymptomatic, but a blood level confirms a toxic concentration. What is the specific antidote required?",
+                options: ["Flumazenil", "Naloxone", "N-acetylcysteine (NAC)", "Activated Charcoal", "Atropine"],
+                correct: 2,
+                explanation: "Paracetamol overdose leads to the depletion of hepatic glutathione, allowing the toxic metabolite NAPQI to accumulate. N-acetylcysteine (NAC) acts as a glutathione precursor, replacing the depleted stores and directly detoxifying NAPQI, thereby preventing severe hepatotoxicity."
+            },
+            {
+                question: "A patient experiences four severe migraine headaches per month that significantly impair their quality of life. Which class of drug is commonly used as first-line for prophylactic (preventive) treatment of chronic migraine?",
+                options: ["Triptans (e.g., Sumatriptan)", "Opioids (e.g., Codeine)", "Beta-Blockers (e.g., Propranolol)", "Calcium Channel Blockers (e.g., Verapamil)", "NSAIDs (e.g., Ibuprofen)"],
+                correct: 2,
+                explanation: "For migraine prophylaxis, Beta-Blockers (Propranolol, Metoprolol) are widely accepted as first-line due to good efficacy and tolerability. Triptans and NSAIDs are used for acute attacks, not prophylaxis."
+            },
+            {
+                question: "Which class of antibiotics is associated with the serious adverse effect of tendonitis and tendon rupture (e.g., Achilles tendon rupture), particularly in elderly patients and those on concurrent corticosteroids?",
+                options: ["Penicillins", "Macrolides", "Fluoroquinolones", "Tetracyclines", "Lincosamides (e.g., Clindamycin)"],
+                correct: 2,
+                explanation: "Fluoroquinolones (e.g., Ciprofloxacin, Levofloxacin) carry a Black Box Warning regarding the risk of tendinopathy and tendon rupture. This risk is hypothesized to be related to the drug's effect on collagen metabolism."
+            },
+            {
+                question: "Unfractionated Heparin (UFH) exerts its anticoagulant effect primarily by binding to and enhancing the activity of which endogenous protein?",
+                options: ["Thrombin (Factor IIa)", "Plasmin", "Tissue Factor", "Antithrombin III", "Platelet Glycoprotein IIb/IIIa receptor"],
+                correct: 3,
+                explanation: "Heparin acts as a cofactor, binding to and greatly accelerating the activity of the natural anticoagulant protein Antithrombin III (ATIII). The Heparin-ATIII complex then rapidly inactivates key clotting factors, most notably Factor Xa and Thrombin."
+            },
+            {
+                question: "A patient presents with respiratory depression, pinpoint pupils, and altered consciousness after suspected opioid use. What is the immediate pharmacological intervention required to reverse the effects?",
+                options: ["Flumazenil", "Naloxone", "Adrenaline", "Methadone", "Activated Charcoal"],
+                correct: 1,
+                explanation: "Naloxone is a pure opioid receptor antagonist that rapidly reverses the central and peripheral effects of opioid agonists, particularly the life-threatening respiratory depression. Flumazenil is the reversal agent for benzodiazepines."
+            },
+            {
+                question: "A patient on long-term Lithium therapy for Bipolar Disorder is likely to experience which of the following common adverse effects?",
+                options: ["Hyponatremia", "Constipation", "Nephrogenic Diabetes Insipidus", "Hypothyroidism", "Severe weight loss"],
+                correct: 2,
+                explanation: "Lithium interferes with the renal collecting duct's response to ADH (Vasopressin), leading to impaired water reabsorption and the inability to concentrate urine. This condition is known as Nephrogenic Diabetes Insipidus (NDI), characterized by polyuria and polydipsia."
+            },
+            {
+                question: "Which antibiotic is historically associated with 'Gray Baby Syndrome' in neonates due to the infant's inability to conjugate and excrete the drug effectively?",
+                options: ["Penicillin", "Gentamicin", "Chloramphenicol", "Vancomycin", "Erythromycin"],
+                correct: 2,
+                explanation: "Chloramphenicol is metabolized in the liver via glucuronidation. Neonates have immature hepatic enzyme systems (specifically UDP-glucuronyl transferase), leading to high, toxic serum levels of the drug. This toxicity causes circulatory collapse, cyanosis, and ashen skin."
+            },
+            {
+                question: "A 40-year-old male presents with a narrow-complex tachycardia at 180/min that started abruptly. He is haemodynamically stable. After unsuccessful Valsalva maneuvers, what is the next most appropriate pharmacological agent to terminate the arrhythmia?",
+                options: ["Amiodarone 300 mg IV", "Adenosine 6 mg IV rapid bolus", "Digoxin 0.5 mg IV", "Verapamil 5 mg IV over 5 minutes", "Procainamide IV infusion"],
+                correct: 1,
+                explanation: "Adenosine is the drug of choice for pharmacologically terminating stable SVT. It works by transiently blocking the AV node, interrupting the re-entry circuit responsible for the arrhythmia. It must be given as a rapid IV bolus followed by a saline flush."
+            },
+            {
+                question: "Finasteride is used to treat Benign Prostatic Hyperplasia (BPH) and male-pattern baldness. What is its mechanism of action?",
+                options: ["Alpha-1 adrenergic receptor blockade", "Inhibition of 5-alpha reductase", "Androgen receptor antagonism", "Inhibition of Aromatase", "Stimulation of Follicle-Stimulating Hormone (FSH)"],
+                correct: 1,
+                explanation: "Finasteride is a 5-alpha reductase inhibitor. This enzyme converts Testosterone to the more potent androgen Dihydrotestosterone (DHT). By inhibiting this conversion, Finasteride lowers DHT levels, leading to a reduction in prostate size and hair loss regression."
+            },
+            {
+                question: "A 25-year-old female presents with a severe, throbbing headache, photophobia, and nausea. She has a documented history of migraine. She has already tried NSAIDs without relief. What is the most appropriate next step for acute symptomatic relief?",
+                options: ["Paracetamol", "Propranolol", "Sumatriptan", "Valproate", "Regular Codeine"],
+                correct: 2,
+                explanation: "Triptans (like Sumatriptan) are 5-HT₁B/₁D receptor agonists and are highly effective for moderate to severe acute migraine attacks, especially when simple analgesics fail. Propranolol and Valproate are used for prophylaxis, not acute attacks."
+            },
+            {
+                question: "For a patient with chronic non-valvular Atrial Fibrillation (AF), what is the target therapeutic range for the International Normalized Ratio (INR) when treated with Warfarin?",
+                options: ["1.0–1.5", "1.5–2.0", "2.0–3.0", "3.0–4.0", ">4.0"],
+                correct: 2,
+                explanation: "For most indications requiring anticoagulation, including non-valvular AF, DVT/PE treatment, and mechanical aortic valves, the target INR is 2.0–3.0."
+            },
+            {
+                question: "Ondansetron is a highly effective antiemetic often used to treat nausea and vomiting associated with chemotherapy. What is its primary class and mechanism of action?",
+                options: ["Dopamine D2 receptor antagonist", "Histamine H1 receptor antagonist", "Serotonin 5-HT₃ receptor antagonist", "Muscarinic cholinergic receptor antagonist", "NK1 receptor antagonist"],
+                correct: 2,
+                explanation: "Ondansetron belongs to the class of 5-HT₃ antagonists. It blocks serotonin receptors in the gut's vagal nerve endings and in the central nervous system's chemoreceptor trigger zone (CTZ), effectively suppressing the vomiting reflex."
+            },
+            {
+                question: "A patient presents with severe central nervous system (CNS) depression and respiratory failure secondary to a large oral overdose of Diazepam (a benzodiazepine). What is the specific competitive antagonist used for reversal?",
+                options: ["Nalmefene", "Flumazenil", "Naloxone", "Fomepizole", "Physostigmine"],
+                correct: 1,
+                explanation: "Flumazenil is a competitive antagonist at the GABAₐ receptor, which is the site of action for benzodiazepines. It rapidly reverses the sedative and respiratory depressant effects of benzodiazepine overdose."
+            },
+            {
+                question: "Omeprazole is a commonly prescribed medication for Peptic Ulcer Disease and Gastroesophageal Reflux Disease (GORD). What is its mechanism of action?",
+                options: ["Competitive H2 receptor antagonism", "Irreversible inhibition of the H⁺/K⁺-ATPase (Proton Pump)", "Neutralization of gastric acid", "Increased mucosal protection through prostaglandin synthesis", "Selective antagonism of the Muscarinic M1 receptor"],
+                correct: 1,
+                explanation: "Omeprazole is a Proton Pump Inhibitor (PPI). It is a prodrug that is activated in the acidic environment of the parietal cell canaliculi, where it then forms an irreversible covalent bond with the H⁺/K⁺-ATPase (the proton pump)."
+            },
+            {
+                question: "Losartan is a first-line agent used to treat hypertension and is often used as an alternative to ACE inhibitors. What is the drug class and its primary site of action?",
+                options: ["Direct Renin Inhibitor", "Angiotensin Converting Enzyme (ACE) Inhibitor", "Angiotensin II Receptor Blocker (ARB)", "Aldosterone Antagonist", "Beta-Adrenergic Blocker"],
+                correct: 2,
+                explanation: "Losartan is an Angiotensin II Receptor Blocker (ARB). It selectively blocks the binding of Angiotensin II to the AT₁ receptor, leading to vasodilation and reduced aldosterone secretion."
+            },
+            {
+                question: "A patient started on Rosuvastatin reports muscle pain and weakness (myalgia). What is the most important blood test to perform to investigate this symptom?",
+                options: ["Alanine Aminotransferase (ALT)", "Creatinine", "C-Reactive Protein (CRP)", "Creatine Kinase (CK)", "Lactate Dehydrogenase (LDH)"],
+                correct: 3,
+                explanation: "Muscle pain (myalgia) is the most common musculoskeletal adverse effect of statins. The most important test is Creatine Kinase (CK). Elevated CK levels indicate muscle damage, ranging from myositis to rhabdomyolysis."
+            },
+            {
+                question: "Which intravenous antibiotic, when infused too rapidly, is classically associated with the histamine-mediated adverse reaction known as 'Red Man Syndrome' (flushing, erythema, and pruritus)?",
+                options: ["Piperacillin/Tazobactam", "Vancomycin", "Ciprofloxacin", "Metronidazole", "Ceftriaxone"],
+                correct: 1,
+                explanation: "Vancomycin is the classic cause of 'Red Man Syndrome.' This reaction is a non-allergic, rate-dependent adverse effect caused by the direct release of histamine from mast cells."
+            },
+            {
+                question: "The primary mechanism by which combined oral contraceptive pills (COCPs) prevent pregnancy is:",
+                options: ["Direct toxicity to the sperm", "Inhibition of ovulation", "Thickening of cervical mucus", "Alteration of the endometrium to prevent implantation", "Creating a hostile vaginal pH"],
+                correct: 1,
+                explanation: "The estrogen and progestin combination in COCPs suppresses the pulsatile release of GnRH (Gonadotropin-Releasing Hormone) from the hypothalamus. This prevents the mid-cycle surge of LH (Luteinizing Hormone), which is essential for ovulation."
+            },
+            {
+                question: "A 28-year-old non-pregnant female presents with classic symptoms of dysuria, frequency, and urgency. Urine dipstick is positive for nitrites and leukocytes. She has no fever or flank pain. What is the most appropriate first-line empirical oral antibiotic?",
+                options: ["Gentamicin IV", "Ciprofloxacin", "Amoxicillin", "Trimethoprim/Sulfamethoxazole (or Nitrofurantoin)", "Ceftriaxone IM"],
+                correct: 3,
+                explanation: "For uncomplicated lower UTI in healthy adults, Trimethoprim/Sulfamethoxazole or Nitrofurantoin are recommended as first-line empirical treatments. Fluoroquinolones are generally reserved for pyelonephritis."
+            },
+            {
+                question: "Which drug is known to precipitate an acute haemolytic anaemia crisis in patients with Glucose-6-Phosphate Dehydrogenase (G6PD) deficiency?",
+                options: ["Paracetamol", "Penicillin", "Prednisolone", "Primaquine", "Warfarin"],
+                correct: 3,
+                explanation: "G6PD deficiency leaves red blood cells vulnerable to oxidative stress. Primaquine (an antimalarial) is a potent oxidant drug that induces severe oxidative stress, leading to massive red blood cell destruction (haemolysis) in G6PD deficient individuals."
+            },
+            {
+                question: "A patient is diagnosed with Pernicious Anaemia due to severe Vitamin B12 deficiency. What is the standard initial route of administration for replacement therapy?",
+                options: ["Oral Cyanocobalamin", "Oral Folic Acid", "Intramuscular Hydroxocobalamin", "Intravenous Cyanocobalamin", "Intranasal Methylcobalamin"],
+                correct: 2,
+                explanation: "In B12 deficiency caused by Pernicious Anaemia, the initial treatment requires bypassing the defective intrinsic factor system. Intramuscular (IM) Hydroxocobalamin is the standard, highly effective method for rapidly replenishing stores."
+            },
+            {
+                question: "Allopurinol is the most common long-term drug used in the management of gout. What is its mechanism of action?",
+                options: ["Uricosuric agent (increases uric acid excretion)", "COX-2 Inhibitor (anti-inflammatory)", "Xanthine Oxidase Inhibitor (decreases uric acid production)", "Urate Transporter Inhibitor", "IL-1β antagonist"],
+                correct: 2,
+                explanation: "Allopurinol inhibits the enzyme Xanthine Oxidase, which is responsible for converting xanthine and hypoxanthine into uric acid. By inhibiting this final step, it effectively lowers the serum uric acid level."
+            },
+            {
+                question: "Which class of antibiotics is generally contraindicated in children <8 years of age due to the risk of irreversible staining and hypoplasia of permanent teeth?",
+                options: ["Penicillins", "Macrolides", "Tetracyclines", "Aminoglycosides", "Glycopeptides (e.g., Vancomycin)"],
+                correct: 2,
+                explanation: "Tetracyclines chelate calcium ions and deposit in calcifying tissues, including developing teeth and bone. This leads to permanent, dark, yellow-brown discoloration of the teeth and potential enamel hypoplasia if given to children under the age of 8."
+            },
+            {
+                question: "Tamsulosin is frequently used in the symptomatic treatment of Benign Prostatic Hyperplasia (BPH). How does Tamsulosin provide relief?",
+                options: ["Reducing prostate volume by blocking DHT synthesis", "Relaxing the smooth muscle of the prostate and bladder neck", "Increasing ADH secretion", "Increasing detrusor muscle contraction", "Inhibiting phosphodiesterase type 5 (PDE5)"],
+                correct: 1,
+                explanation: "Tamsulosin is an Alpha-1 adrenoceptor blocker that acts primarily on the α₁-receptors found in the smooth muscle of the prostate, bladder neck, and prostatic capsule. By blocking these receptors, it causes muscle relaxation."
+            },
+            {
+                question: "Salbutamol (Albuterol) is a first-line 'reliever' inhaler for acute asthma symptoms. What is its mechanism of action?",
+                options: ["Muscarinic receptor antagonist", "Long-acting β₂ agonist", "Short-acting β₂ agonist", "Leukotriene receptor antagonist", "Inhaled corticosteroid"],
+                correct: 2,
+                explanation: "Salbutamol is a Short-Acting Beta₂ Agonist (SABA). It binds to β₂ adrenergic receptors on airway smooth muscle cells, leading to increased cyclic AMP (cAMP) levels, which causes bronchodilation."
+            },
+            {
+                question: "A young woman is planning a pregnancy and is currently taking an anti-hypertensive medication. Which of the following drug classes is absolutely contraindicated throughout all trimesters of pregnancy due to its high risk of fetal toxicity (teratogenicity)?",
+                options: ["Beta-Blockers (e.g., Labetalol)", "Calcium Channel Blockers (e.g., Nifedipine)", "ACE Inhibitors (e.g., Enalapril)", "Diuretics (e.g., Hydrochlorothiazide)", "Alpha-1 Blockers"],
+                correct: 2,
+                explanation: "ACE Inhibitors (and ARBs) are absolutely contraindicated during pregnancy, particularly in the second and third trimesters, due to the high risk of severe fetal complications including renal failure, oligohydramnios, skull hypoplasia, and death."
+            }
+        ];
+
+        let timeLeft = 3600; // 60 minutes in seconds
+        let timerInterval;
+        let examStarted = false;
+
+        function startExam() {
+            // Show countdown screen
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('countdownScreen').classList.add('active');
+            
+            // Start countdown
+            startCountdown();
+        }
+
+        function startCountdown() {
+            let countdown = 3;
+            const countdownNumber = document.getElementById('countdownNumber');
+            const countdownText = document.getElementById('countdownText');
+            
+            countdownNumber.textContent = countdown;
+            countdownText.textContent = 'Get Ready!';
+            
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                
+                if (countdown > 0) {
+                    countdownNumber.textContent = countdown;
+                    countdownText.textContent = 'Get Ready!';
+                    // Reset animation
+                    countdownNumber.style.animation = 'none';
+                    countdownText.style.animation = 'none';
+                    setTimeout(() => {
+                        countdownNumber.style.animation = 'countdownPop 0.6s ease-out';
+                        countdownText.style.animation = 'countdownPop 0.6s ease-out';
+                    }, 10);
+                } else if (countdown === 0) {
+                    countdownNumber.textContent = 'GO!';
+                    countdownText.textContent = 'Good Luck!';
+                    countdownNumber.style.animation = 'countdownPop 0.6s ease-out';
+                    countdownText.style.animation = 'countdownPop 0.6s ease-out';
+                    
+                    setTimeout(() => {
+                        clearInterval(countdownInterval);
+                        document.getElementById('countdownScreen').classList.remove('active');
+                        beginExam();
+                    }, 1000);
+                }
+            }, 1000);
+        }
+
+        function beginExam() {
+            examStarted = true;
+            document.getElementById('examScreen').style.display = 'block';
+            
+            // Show sticky timer
+            document.getElementById('stickyTimer').classList.add('active');
+            document.body.classList.add('has-sticky-timer');
+            
+            // Generate questions
+            const form = document.getElementById('examForm');
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-card';
+                
+                questionDiv.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">${index + 1}</div>
+                        <div class="question-count">Question ${index + 1} of 50</div>
+                    </div>
+                    <div class="question-text">${q.question}</div>
+                    <ul class="options">
+                        ${q.options.map((opt, optIndex) => `
+                            <li class="option">
+                                <input type="radio" name="q${index}" id="q${index}_${optIndex}" value="${optIndex}">
+                                <label for="q${index}_${optIndex}">
+                                    <div class="option-letter">${String.fromCharCode(65 + optIndex)}</div>
+                                    ${opt}
+                                </label>
+                            </li>
+                        `).join('')}
+                    </ul>
+                `;
+                form.appendChild(questionDiv);
+            });
+            
+            // Start timer
+            startTimer();
+            updateProgress();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+                
+                // Warning at 10 minutes
+                if (timeLeft === 600) {
+                    document.getElementById('timer').classList.add('warning');
+                    document.getElementById('stickyTimer').classList.add('warning');
+                }
+            }, 1000);
+            
+            updateTimerDisplay();
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const hours = Math.floor(minutes / 60);
+            const displayMinutes = minutes % 60;
+            
+            const timeString = `${String(hours).padStart(2, '0')}:${String(displayMinutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            
+            document.getElementById('timer').textContent = timeString;
+            document.getElementById('stickyTimerValue').textContent = timeString;
+        }
+
+        function updateProgress() {
+            let answered = 0;
+            questions.forEach((_, index) => {
+                if (document.querySelector(`input[name="q${index}"]:checked`)) {
+                    answered++;
+                }
+            });
+            
+            const percentage = (answered / questions.length) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = `${answered}/50`;
+        }
+
+        function submitExam() {
+            clearInterval(timerInterval);
+            
+            // Hide sticky timer
+            document.getElementById('stickyTimer').classList.remove('active');
+            document.body.classList.remove('has-sticky-timer');
+            
+            // Calculate score
+            let score = 0;
+            let userAnswers = [];
+            
+            questions.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const userAnswer = selected ? parseInt(selected.value) : -1;
+                userAnswers.push(userAnswer);
+                
+                if (userAnswer === q.correct) {
+                    score++;
+                }
+            });
+            
+            // Show results
+            showResults(score, userAnswers);
+        }
+
+        function showResults(score, userAnswers) {
+            document.getElementById('examScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'block';
+            
+            // Update score
+            const scoreElement = document.getElementById('finalScore');
+            scoreElement.textContent = `${score}/50`;
+            
+            const passFail = document.getElementById('passFail');
+            const passingScore = 30;
+            
+            if (score >= passingScore) {
+                scoreElement.className = 'score-value pass';
+                passFail.textContent = '✓ Passed';
+            } else {
+                scoreElement.className = 'score-value fail';
+                passFail.textContent = '✗ Failed';
+            }
+            
+            // Show explanations
+            const explanationsDiv = document.getElementById('explanations');
+            questions.forEach((q, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === q.correct;
+                const isUnanswered = userAnswer === -1;
+                
+                let reviewClass = 'result-item ';
+                if (isCorrect) reviewClass += 'correct';
+                else if (isUnanswered) reviewClass += 'unanswered';
+                else reviewClass += 'incorrect';
+                
+                let badge = '';
+                if (isCorrect) badge = '<span class="badge badge-correct">Correct</span>';
+                else if (isUnanswered) badge = '<span class="badge badge-unanswered">Unanswered</span>';
+                else badge = '<span class="badge badge-incorrect">Incorrect</span>';
+                
+                const reviewDiv = document.createElement('div');
+                reviewDiv.className = reviewClass;
+                reviewDiv.innerHTML = `
+                    <div class="result-header">
+                        <div class="result-question">
+                            ${badge}
+                            <strong>Question ${index + 1}:</strong> ${q.question}
+                        </div>
+                    </div>
+                    <div class="result-body">
+                        ${userAnswer !== -1 ? `
+                            <div class="answer-box your-answer">
+                                <strong>Your Answer:</strong>
+                                ${String.fromCharCode(65 + userAnswer)}. ${q.options[userAnswer]}
+                            </div>
+                        ` : '<div class="answer-box your-answer"><strong>You did not answer this question.</strong></div>'}
+                        <div class="answer-box correct-answer">
+                            <strong>Correct Answer:</strong>
+                            ${String.fromCharCode(65 + q.correct)}. ${q.options[q.correct]}
+                        </div>
+                        <div class="options-list">
+                            <strong>All Options:</strong>
+                            ${q.options.map((opt, optIndex) => {
+                                const isCorrect = optIndex === q.correct;
+                                const isUserChoice = optIndex === userAnswer;
+                                let optionClass = 'option-item';
+                                
+                                if (isCorrect) {
+                                    optionClass += ' correct-option';
+                                } else if (isUserChoice && !isCorrect) {
+                                    optionClass += ' incorrect-option';
+                                } else {
+                                    optionClass += ' neutral-option';
+                                }
+                                
+                                if (isUserChoice) {
+                                    optionClass += ' user-selected';
+                                }
+                                
+                                return `
+                                    <div class="${optionClass}">
+                                        <span class="option-label">${String.fromCharCode(65 + optIndex)}.</span>
+                                        ${opt}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                        <div class="explanation-text">
+                            <strong>Explanation:</strong> ${q.explanation}
+                        </div>
+                    </div>
+                `;
+                explanationsDiv.appendChild(reviewDiv);
+            });
+        }
+
+        // Update progress bar when user selects an answer
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'radio' && examStarted) {
+                updateProgress();
+            }
+        });
+    </script>
+</body>
+</html>
